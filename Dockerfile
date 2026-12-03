@@ -25,6 +25,10 @@ RUN --mount=type=cache,target=/root/.npm \
 
 COPY . .
 
+# Run unprivileged: port 9000 needs no privileges and the app only reads its
+# own (root-owned, world-readable) files.
+USER node
+
 ENV PORT=9000
 EXPOSE 9000
 

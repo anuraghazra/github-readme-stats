@@ -76,6 +76,7 @@
   },
   "overrides": {
     "minimatch@>=7.0.0 <11.0.1": "^11.0.1",
-    "test-exclude": "^8.0.0"
+    "test-exclude": "^8.0.0",
+    "glob": "^14.0.6"
   }
 }
