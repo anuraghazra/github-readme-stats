@@ -9,7 +9,7 @@ import { logger } from "../common/log.js";
 import { excludeRepositories } from "../common/envs.js";
 import { CustomError, MissingParamError } from "../common/error.js";
 import { wrapTextMultiline } from "../common/fmt.js";
-import { request } from "../common/http.js";
+import { request, REQUEST_TIMEOUT } from "../common/http.js";
 
 dotenv.config();
 
@@ -176,6 +176,7 @@ const fetchTotalCommits = (variables, token) => {
       Accept: "application/vnd.github.cloak-preview",
       Authorization: `token ${token}`,
     },
+    timeout: REQUEST_TIMEOUT,
   });
 };
 
@@ -252,6 +253,14 @@ const fetchStats = async (
     rank: { level: "C", percentile: 100 },
   };
 
+  // Start the REST commits request in parallel with the GraphQL request to
+  // reduce total function duration.
+  const totalCommitsPromise = include_all_commits
+    ? totalCommitsFetcher(username)
+    : null;
+  // Avoid unhandled rejection if the GraphQL request fails first.
+  totalCommitsPromise?.catch(() => {});
+
   let res = await statsFetcher({
     username,
     includeMergedPullRequests: include_merged_pull_requests,
@@ -287,7 +296,7 @@ const fetchStats = async (
 
   // if include_all_commits, fetch all commits using the REST API.
   if (include_all_commits) {
-    stats.totalCommits = await totalCommitsFetcher(username);
+    stats.totalCommits = await totalCommitsPromise;
   } else {
     stats.totalCommits = user.commits.totalCommitContributions;
   }

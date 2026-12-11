@@ -1,6 +1,7 @@
 // @ts-check
 
 import axios from "axios";
+import { REQUEST_TIMEOUT } from "../common/http.js";
 import { CustomError, MissingParamError } from "../common/error.js";
 
 /**
@@ -19,6 +20,7 @@ const fetchWakatimeStats = async ({ username, api_domain }) => {
       `https://${
         api_domain ? api_domain.replace(/\/$/gi, "") : "wakatime.com"
       }/api/v1/users/${username}/stats?is_including_today=true`,
+      { timeout: REQUEST_TIMEOUT },
     );
 
     return data.data;
