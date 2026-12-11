@@ -3,6 +3,13 @@
 import axios from "axios";
 
 /**
+ * Timeout for outgoing API requests in milliseconds. Kept below the Vercel
+ * function maxDuration (10s) so hung requests fail fast instead of being
+ * billed for the full duration.
+ */
+const REQUEST_TIMEOUT = 7000;
+
+/**
  * Send GraphQL request to GitHub API.
  *
  * @param {import('axios').AxiosRequestConfig['data']} data Request data.
@@ -15,7 +22,8 @@ const request = (data, headers) => {
     method: "post",
     headers,
     data,
+    timeout: REQUEST_TIMEOUT,
   });
 };
 
-export { request };
+export { request, REQUEST_TIMEOUT };
