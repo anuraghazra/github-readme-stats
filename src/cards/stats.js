@@ -29,6 +29,7 @@ const LONG_LOCALES = [
   "de",
   "el",
   "es",
+  "fa",
   "fil",
   "fi",
   "fr",
