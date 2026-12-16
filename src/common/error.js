@@ -17,6 +17,8 @@ const SECONDARY_ERROR_MESSAGES = {
   GRAPHQL_ERROR: TRY_AGAIN_LATER,
   GITHUB_REST_API_ERROR: TRY_AGAIN_LATER,
   WAKATIME_USER_NOT_FOUND: "Make sure you have a public WakaTime profile",
+  WAKATIME_INVALID_API_DOMAIN:
+    "Only wakatime.com or operator-allowlisted api_domains are allowed",
 };
 
 /**
@@ -41,6 +43,7 @@ class CustomError extends Error {
   static GRAPHQL_ERROR = "GRAPHQL_ERROR";
   static GITHUB_REST_API_ERROR = "GITHUB_REST_API_ERROR";
   static WAKATIME_ERROR = "WAKATIME_ERROR";
+  static WAKATIME_INVALID_API_DOMAIN = "WAKATIME_INVALID_API_DOMAIN";
 }
 
 /**

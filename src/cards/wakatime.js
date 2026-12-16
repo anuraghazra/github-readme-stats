@@ -4,6 +4,7 @@ import { Card } from "../common/Card.js";
 import { getCardColors } from "../common/color.js";
 import { I18n } from "../common/I18n.js";
 import { clampValue, lowercaseTrim } from "../common/ops.js";
+import { encodeHTML } from "../common/html.js";
 import { createProgressNode, flexLayout } from "../common/render.js";
 import { wakatimeCardLocales } from "../translations.js";
 
@@ -37,7 +38,7 @@ const TOTAL_TEXT_WIDTH = 275;
  */
 const noCodingActivityNode = ({ color, text }) => {
   return `
-    <text x="25" y="11" class="stat bold" fill="${color}">${text}</text>
+    <text x="25" y="11" class="stat bold" fill="${color}">${encodeHTML(String(text ?? ""))}</text>
   `;
 };
 
@@ -78,7 +79,7 @@ const createCompactLangNode = ({ lang, x, y, display_format }) => {
     <g transform="translate(${x}, ${y})">
       <circle cx="5" cy="6" r="5" fill="${color}" />
       <text data-testid="lang-name" x="15" y="10" class='lang-name'>
-        ${lang.name} - ${value}
+        ${encodeHTML(String(lang.name ?? ""))} - ${encodeHTML(String(value ?? ""))}
       </text>
     </g>
   `;
@@ -152,14 +153,20 @@ const createTextNode = ({
         delay: staggerDelay + 300,
       });
 
+  // `encodeHTML` does not escape quotes, so also escape them for the
+  // double-quoted `data-testid` attribute context.
+  const encodedId = encodeHTML(String(id ?? ""))
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+
   return `
     <g class="stagger" style="animation-delay: ${staggerDelay}ms" transform="translate(25, 0)">
-      <text class="stat bold" y="12.5" data-testid="${id}">${label}:</text>
+      <text class="stat bold" y="12.5" data-testid="${encodedId}">${encodeHTML(String(label ?? ""))}:</text>
       <text
         class="stat"
         x="${hideProgress ? HIDDEN_PROGRESSBAR_PADDING : PROGRESSBAR_PADDING + progressBarWidth}"
         y="12.5"
-      >${value}</text>
+      >${encodeHTML(String(value ?? ""))}</text>
       ${cardProgress}
     </g>
   `;

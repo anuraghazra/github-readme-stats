@@ -89,4 +89,45 @@ describe("Test Render WakaTime Card", () => {
     });
     expect(card).toMatchSnapshot();
   });
+
+  it("should encode HTML in language name and text", () => {
+    const maliciousData = {
+      ...wakaTimeData.data,
+      languages: [
+        {
+          ...wakaTimeData.data.languages[0],
+          name: "<script>alert(1)</script>",
+          text: "<img src=x onerror=alert(1)>",
+        },
+      ],
+    };
+
+    const card = renderWakatimeCard(maliciousData);
+    expect(card).not.toContain("<script>alert(1)</script>");
+    expect(card).not.toContain("<img src=x onerror=alert(1)>");
+    expect(card).toContain("&#60;script&#62;");
+
+    const compactCard = renderWakatimeCard(maliciousData, {
+      layout: "compact",
+    });
+    expect(compactCard).not.toContain("<script>alert(1)</script>");
+    expect(compactCard).not.toContain("<img src=x onerror=alert(1)>");
+  });
+
+  it("should encode quotes in language name used as data-testid", () => {
+    const maliciousData = {
+      ...wakaTimeData.data,
+      languages: [
+        {
+          ...wakaTimeData.data.languages[0],
+          name: 'a"b',
+          text: "1 min",
+        },
+      ],
+    };
+
+    const card = renderWakatimeCard(maliciousData);
+    expect(card).not.toContain('data-testid="a"b"');
+    expect(card).toContain('data-testid="a&quot;b"');
+  });
 });

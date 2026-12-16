@@ -701,7 +701,7 @@ You can customize the appearance and behavior of the WakaTime stats card using t
 | `custom_title` | Sets a custom title for the card. | string | `WakaTime Stats` |
 | `layout` | Switches between two available layouts `default` & `compact`. | enum | `default` |
 | `langs_count` | Limits the number of languages on the card, defaults to all reported languages. | integer | `null` |
-| `api_domain` | Sets a custom API domain for the card, e.g. to use services like [Hakatime](https://github.com/mujx/hakatime) or [Wakapi](https://github.com/muety/wakapi) | string | `wakatime.com` |
+| `api_domain` | Sets a custom API domain for the card, e.g. to use services like [Hakatime](https://github.com/mujx/hakatime) or [Wakapi](https://github.com/muety/wakapi). For security reasons, only `wakatime.com` is allowed by default; self-hosted instances can allow additional hostnames via the `WAKATIME_API_DOMAIN_ALLOWLIST` environment variable (comma-separated hostnames, see below). | string | `wakatime.com` |
 | `display_format` | Sets the WakaTime stats display format. Choose `time` to display time-based stats or `percent` to show percentages. | enum | `time` |
 | `disable_animations` | Disables all animations in the card. | boolean | `false` |
 
@@ -1024,6 +1024,11 @@ GitHub Readme Stats provides several environment variables that can be used to c
       <td><code>GIST_WHITELIST</code></td>
       <td>A comma-separated list of GitHub Gist IDs that are allowed to be accessed on your instance. If this variable is not set, all Gist IDs are allowed.</td>
       <td>Comma-separated GitHub Gist IDs</td>
+    </tr>
+    <tr>
+      <td><code>WAKATIME_API_DOMAIN_ALLOWLIST</code></td>
+      <td>A comma-separated list of extra WakaTime API domain hostnames allowed via the <code>api_domain</code> query parameter on your instance, in addition to the default <code>wakatime.com</code>. Matching is by hostname only (any port is ignored).</td>
+      <td>Comma-separated hostnames</td>
     </tr>
     <tr>
       <td><code>EXCLUDE_REPO</code></td>
