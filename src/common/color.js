@@ -21,8 +21,11 @@ const isValidHexColor = (hexColor) => {
  * @returns {boolean} True if the given string is a valid gradient.
  */
 const isValidGradient = (colors) => {
+  const angle = String(colors[0]).trim();
   return (
     colors.length > 2 &&
+    /^-?\d+(\.\d+)?$/.test(angle) &&
+    Number.isFinite(Number(angle)) &&
     colors.slice(1).every((color) => isValidHexColor(color))
   );
 };

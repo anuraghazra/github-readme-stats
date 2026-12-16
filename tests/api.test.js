@@ -127,6 +127,20 @@ describe("Test /api/", () => {
     );
   });
 
+  it("should set Content-Security-Policy and nosniff headers on SVG responses", async () => {
+    const { req, res } = faker({}, data_stats);
+    await api(req, res);
+    expect(res.setHeader).toHaveBeenCalledWith("Content-Type", "image/svg+xml");
+    expect(res.setHeader).toHaveBeenCalledWith(
+      "Content-Security-Policy",
+      "default-src 'none'; sandbox",
+    );
+    expect(res.setHeader).toHaveBeenCalledWith(
+      "X-Content-Type-Options",
+      "nosniff",
+    );
+  });
+
   it("should render error card on error", async () => {
     const { req, res } = faker({}, error);
 
@@ -198,6 +212,8 @@ describe("Test /api/", () => {
 
     expect(res.setHeader.mock.calls).toEqual([
       ["Content-Type", "image/svg+xml"],
+      ["Content-Security-Policy", "default-src 'none'; sandbox"],
+      ["X-Content-Type-Options", "nosniff"],
       [
         "Cache-Control",
         `max-age=${CACHE_TTL.STATS_CARD.DEFAULT}, ` +
@@ -214,6 +230,8 @@ describe("Test /api/", () => {
 
     expect(res.setHeader.mock.calls).toEqual([
       ["Content-Type", "image/svg+xml"],
+      ["Content-Security-Policy", "default-src 'none'; sandbox"],
+      ["X-Content-Type-Options", "nosniff"],
       [
         "Cache-Control",
         `max-age=${cache_seconds}, ` +
@@ -229,6 +247,8 @@ describe("Test /api/", () => {
 
     expect(res.setHeader.mock.calls).toEqual([
       ["Content-Type", "image/svg+xml"],
+      ["Content-Security-Policy", "default-src 'none'; sandbox"],
+      ["X-Content-Type-Options", "nosniff"],
       [
         "Cache-Control",
         `max-age=${CACHE_TTL.ERROR}, ` +
@@ -247,6 +267,8 @@ describe("Test /api/", () => {
 
     expect(res.setHeader.mock.calls).toEqual([
       ["Content-Type", "image/svg+xml"],
+      ["Content-Security-Policy", "default-src 'none'; sandbox"],
+      ["X-Content-Type-Options", "nosniff"],
       [
         "Cache-Control",
         `max-age=${cacheSeconds}, ` +
@@ -264,6 +286,8 @@ describe("Test /api/", () => {
 
     expect(res.setHeader.mock.calls).toEqual([
       ["Content-Type", "image/svg+xml"],
+      ["Content-Security-Policy", "default-src 'none'; sandbox"],
+      ["X-Content-Type-Options", "nosniff"],
       [
         "Cache-Control",
         "no-cache, no-store, must-revalidate, max-age=0, s-maxage=0",
@@ -280,6 +304,8 @@ describe("Test /api/", () => {
 
       expect(res.setHeader.mock.calls).toEqual([
         ["Content-Type", "image/svg+xml"],
+        ["Content-Security-Policy", "default-src 'none'; sandbox"],
+        ["X-Content-Type-Options", "nosniff"],
         [
           "Cache-Control",
           `max-age=${CACHE_TTL.STATS_CARD.MAX}, ` +
@@ -296,6 +322,8 @@ describe("Test /api/", () => {
 
       expect(res.setHeader.mock.calls).toEqual([
         ["Content-Type", "image/svg+xml"],
+        ["Content-Security-Policy", "default-src 'none'; sandbox"],
+        ["X-Content-Type-Options", "nosniff"],
         [
           "Cache-Control",
           `max-age=${CACHE_TTL.STATS_CARD.MIN}, ` +
@@ -311,6 +339,8 @@ describe("Test /api/", () => {
 
       expect(res.setHeader.mock.calls).toEqual([
         ["Content-Type", "image/svg+xml"],
+        ["Content-Security-Policy", "default-src 'none'; sandbox"],
+        ["X-Content-Type-Options", "nosniff"],
         [
           "Cache-Control",
           `max-age=${CACHE_TTL.STATS_CARD.MIN}, ` +

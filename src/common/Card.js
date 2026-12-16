@@ -10,7 +10,7 @@ class Card {
    * @param {object} args Card arguments.
    * @param {number=} args.width Card width.
    * @param {number=} args.height Card height.
-   * @param {number=} args.border_radius Card border radius.
+   * @param {number|string=} args.border_radius Card border radius.
    * @param {string=} args.customTitle Card custom title.
    * @param {string=} args.defaultTitle Card default title.
    * @param {string=} args.titlePrefixIcon Card title prefix icon.
@@ -36,7 +36,10 @@ class Card {
     this.hideBorder = false;
     this.hideTitle = false;
 
-    this.border_radius = border_radius;
+    const parsedBorderRadius = parseFloat(border_radius);
+    this.border_radius = Number.isFinite(parsedBorderRadius)
+      ? Math.max(0, parsedBorderRadius)
+      : 4.5;
 
     // returns theme based colors with proper overrides and defaults
     this.colors = colors;

@@ -193,4 +193,44 @@ describe("Card", () => {
       document.querySelector("defs #gradient stop:nth-child(3)"),
     ).toHaveAttribute("stop-color", "#f00");
   });
+
+  it("should not allow border_radius attribute injection", () => {
+    const card = new Card({ border_radius: '4"/><script>alert(1)</script>' });
+    const svg = card.render(``);
+    expect(svg).not.toContain("<script>");
+    expect(svg).not.toContain('"><script>alert(1)</script>');
+    document.body.innerHTML = svg;
+    expect(queryByTestId(document.body, "card-bg")).toHaveAttribute("rx", "4");
+  });
+
+  it("should coerce border_radius to a non-negative number", () => {
+    expect(new Card({ border_radius: "10" }).border_radius).toBe(10);
+    expect(new Card({ border_radius: "-5" }).border_radius).toBe(0);
+    expect(new Card({ border_radius: "not-a-number" }).border_radius).toBe(4.5);
+    expect(new Card({}).border_radius).toBe(4.5);
+  });
+
+  it("should not allow gradient angle attribute injection", () => {
+    const { titleColor, textColor, iconColor, bgColor } = getCardColors({
+      title_color: "f00",
+      icon_color: "0f0",
+      text_color: "00f",
+      bg_color: '90"/><script>alert(1)</script>,fff,000,f00',
+      theme: "default",
+    });
+    expect(Array.isArray(bgColor)).toBe(false);
+    const card = new Card({
+      height: 200,
+      colors: { titleColor, textColor, iconColor, bgColor },
+    });
+    const svg = card.render(``);
+    expect(svg).not.toContain("<script>");
+    expect(svg).not.toContain("url(#gradient)");
+    document.body.innerHTML = svg;
+    expect(queryByTestId(document.body, "card-bg")).not.toHaveAttribute(
+      "fill",
+      "url(#gradient)",
+    );
+    expect(document.querySelector("defs #gradient")).toBeNull();
+  });
 });

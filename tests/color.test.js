@@ -1,4 +1,4 @@
-import { getCardColors } from "../src/common/color";
+import { getCardColors, isValidGradient } from "../src/common/color";
 import { describe, expect, it } from "@jest/globals";
 
 describe("Test color.js", () => {
@@ -53,6 +53,28 @@ describe("Test color.js", () => {
       bgColor: "#151515",
       borderColor: "#e4e2e2",
     });
+  });
+
+  it("isValidGradient: should accept numeric angles and reject malicious angles", () => {
+    expect(isValidGradient(["60", "fff", "000"])).toBe(true);
+    expect(isValidGradient(["-45.5", "fff", "000"])).toBe(true);
+    expect(isValidGradient([" 90 ", "fff", "000"])).toBe(true);
+    expect(
+      isValidGradient(['90"/><script>alert(1)</script>', "fff", "000"]),
+    ).toBe(false);
+    expect(isValidGradient(["abc", "fff", "000"])).toBe(false);
+    expect(isValidGradient(["90deg", "fff", "000"])).toBe(false);
+    expect(isValidGradient(["60", "nothex", "000"])).toBe(false);
+  });
+
+  it("getCardColors: should fall back to non-gradient for malicious gradient angle", () => {
+    let colors = getCardColors({
+      bg_color: '90"/><script>alert(1)</script>,fff,000,f00',
+      theme: "default",
+    });
+    expect(Array.isArray(colors.bgColor)).toBe(false);
+    expect(String(colors.bgColor)).not.toContain("<script>");
+    expect(String(colors.bgColor)).not.toContain("url(#gradient)");
   });
 
   it("getCardColors: should return ring color equal to title color if not ring color is defined", () => {
