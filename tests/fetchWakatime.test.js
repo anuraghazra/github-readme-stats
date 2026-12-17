@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from "@jest/globals";
+import { afterEach, describe, expect, it, jest } from "@jest/globals";
 import "@testing-library/jest-dom";
 import axios from "axios";
 import MockAdapter from "axios-mock-adapter";
@@ -129,6 +129,111 @@ describe("WakaTime fetcher", () => {
     await expect(fetchWakatimeStats({ username: "noone" })).rejects.toThrow(
       "Could not resolve to a User with the login of 'noone'",
     );
+  });
+
+  it("should reject a non-allowlisted api_domain", async () => {
+    await expect(
+      fetchWakatimeStats({
+        username: "anuraghazra",
+        api_domain: "evil.example.com",
+      }),
+    ).rejects.toMatchObject({ type: "WAKATIME_INVALID_API_DOMAIN" });
+
+    await expect(
+      fetchWakatimeStats({
+        username: "anuraghazra",
+        api_domain: "127.0.0.1:8006",
+      }),
+    ).rejects.toMatchObject({ type: "WAKATIME_INVALID_API_DOMAIN" });
+  });
+
+  it("should reject api_domain with userinfo, path, or invalid port", async () => {
+    for (const api_domain of [
+      "127.0.0.1:8006@evil.example.com",
+      "wakatime.com@evil.example.com",
+      "wakatime.com/evil",
+      "wakatime.com:99999",
+      "wakatime.com:0",
+      "..wakatime.com",
+      "-wakatime.com",
+      "waka time.com",
+    ]) {
+      await expect(
+        fetchWakatimeStats({ username: "anuraghazra", api_domain }),
+      ).rejects.toMatchObject({ type: "WAKATIME_INVALID_API_DOMAIN" });
+    }
+  });
+
+  it("should allow wakatime.com with an explicit port", async () => {
+    mock
+      .onGet(
+        "https://wakatime.com:443/api/v1/users/anuraghazra/stats?is_including_today=true",
+      )
+      .reply(200, wakaTimeData);
+
+    const repo = await fetchWakatimeStats({
+      username: "anuraghazra",
+      api_domain: "wakatime.com:443",
+    });
+    expect(repo).toStrictEqual(wakaTimeData.data);
+  });
+
+  it("should encode username in the request URL and not follow redirects", async () => {
+    const username = "../admin?x=1";
+    const encoded = encodeURIComponent(username);
+    mock
+      .onGet(
+        `https://wakatime.com/api/v1/users/${encoded}/stats?is_including_today=true`,
+      )
+      .reply(200, wakaTimeData);
+
+    const repo = await fetchWakatimeStats({ username });
+    expect(repo).toStrictEqual(wakaTimeData.data);
+    expect(mock.history.get[0].url).toBe(
+      `https://wakatime.com/api/v1/users/${encoded}/stats?is_including_today=true`,
+    );
+    expect(mock.history.get[0].maxRedirects).toBe(0);
+  });
+
+  it("should fetch from a custom api_domain allowed via WAKATIME_API_DOMAIN_ALLOWLIST", async () => {
+    const originalAllowlist = process.env.WAKATIME_API_DOMAIN_ALLOWLIST;
+    process.env.WAKATIME_API_DOMAIN_ALLOWLIST = "wakapi.example.com";
+    jest.resetModules();
+    try {
+      const freshAxios = (await import("axios")).default;
+      const FreshMockAdapter = (await import("axios-mock-adapter")).default;
+      const freshMock = new FreshMockAdapter(freshAxios);
+      const { fetchWakatimeStats: freshFetchWakatimeStats } =
+        await import("../src/fetchers/wakatime.js");
+
+      freshMock
+        .onGet(
+          "https://wakapi.example.com:8080/api/v1/users/anuraghazra/stats?is_including_today=true",
+        )
+        .reply(200, wakaTimeData);
+
+      const repo = await freshFetchWakatimeStats({
+        username: "anuraghazra",
+        api_domain: "wakapi.example.com:8080",
+      });
+      expect(repo).toStrictEqual(wakaTimeData.data);
+
+      await expect(
+        freshFetchWakatimeStats({
+          username: "anuraghazra",
+          api_domain: "evil.example.com",
+        }),
+      ).rejects.toMatchObject({ type: "WAKATIME_INVALID_API_DOMAIN" });
+
+      freshMock.restore();
+    } finally {
+      if (originalAllowlist === undefined) {
+        delete process.env.WAKATIME_API_DOMAIN_ALLOWLIST;
+      } else {
+        process.env.WAKATIME_API_DOMAIN_ALLOWLIST = originalAllowlist;
+      }
+      jest.resetModules();
+    }
   });
 });
 
