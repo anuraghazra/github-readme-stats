@@ -17,6 +17,7 @@ const statCardLocales = ({ name, apostrophe }) => {
   return {
     "statcard.title": {
       en: `${encodedName}'${apostrophe} GitHub Stats`,
+      ka: `${encodedName}-ის GitHub სტატისტიკა`,
       ar: `${encodedName} إحصائيات جيت هاب`,
       az: `${encodedName}'${apostrophe} Hesabının GitHub Statistikası`,
       ca: `Estadístiques de GitHub de ${encodedName}`,
@@ -65,6 +66,7 @@ const statCardLocales = ({ name, apostrophe }) => {
     },
     "statcard.ranktitle": {
       en: `${encodedName}'${apostrophe} GitHub Rank`,
+      ka: `${encodedName}-ის GitHub რეიტინგი`,
       ar: `${encodedName} إحصائيات جيت هاب`,
       az: `${encodedName}'${apostrophe} Hesabının GitHub Statistikası`,
       ca: `Estadístiques de GitHub de ${encodedName}`,
@@ -113,6 +115,7 @@ const statCardLocales = ({ name, apostrophe }) => {
     },
     "statcard.totalstars": {
       en: "Total Stars Earned",
+      ka: "ჯამში დაგროვებული ვარსკვლავები",
       ar: "مجموع النجوم",
       az: "Ümumi Ulduz",
       ca: "Total d'estrelles",
@@ -161,6 +164,7 @@ const statCardLocales = ({ name, apostrophe }) => {
     },
     "statcard.commits": {
       en: "Total Commits",
+      ka: "სულ კომიტები",
       ar: "مجموع المساهمات",
       az: "Ümumi Commit",
       ca: "Commits totals",
@@ -209,6 +213,7 @@ const statCardLocales = ({ name, apostrophe }) => {
     },
     "statcard.prs": {
       en: "Total PRs",
+      ka: "სულ PR-ები",
       ar: "مجموع طلبات السحب",
       az: "Ümumi PR",
       ca: "PRs totals",
@@ -257,6 +262,7 @@ const statCardLocales = ({ name, apostrophe }) => {
     },
     "statcard.issues": {
       en: "Total Issues",
+      ka: "ჯამში საკითხები",
       ar: "مجموع التحسينات",
       az: "Ümumi Problem",
       ca: "Issues totals",
@@ -305,6 +311,7 @@ const statCardLocales = ({ name, apostrophe }) => {
     },
     "statcard.contribs": {
       en: "Contributed to (last year)",
+      ka: "წვლილი შეიტანა (გასულ წელს)",
       ar: "ساهم في (العام الماضي)",
       az: "Töhfə verdi (ötən il)",
       ca: "Contribucions (l'any passat)",
@@ -353,6 +360,7 @@ const statCardLocales = ({ name, apostrophe }) => {
     },
     "statcard.reviews": {
       en: "Total PRs Reviewed",
+      ka: "განხილული PR-ები",
       ar: "طلبات السحب التي تم مراجعتها",
       az: "Nəzərdən Keçirilən Ümumi PR",
       ca: "Total de PRs revisats",
@@ -401,6 +409,7 @@ const statCardLocales = ({ name, apostrophe }) => {
     },
     "statcard.discussions-started": {
       en: "Total Discussions Started",
+      ka: "დაწყებული განხილვების ჯამი",
       ar: "مجموع المناقشات التي بدأها",
       az: "Başladılan Ümumi Müzakirə",
       ca: "Discussions totals iniciades",
@@ -449,6 +458,7 @@ const statCardLocales = ({ name, apostrophe }) => {
     },
     "statcard.discussions-answered": {
       en: "Total Discussions Answered",
+      ka: "სულ პასუხგაცემული განხილვები",
       ar: "مجموع المناقشات المُجابة",
       az: "Cavablandırılan Ümumi Müzakirə",
       ca: "Discussions totals respostes",
@@ -497,6 +507,7 @@ const statCardLocales = ({ name, apostrophe }) => {
     },
     "statcard.prs-merged": {
       en: "Total PRs Merged",
+      ka: "ჯამში გაერთიანებული PR-ები",
       ar: "مجموع طلبات السحب المُدمجة",
       az: "Birləşdirilmiş Ümumi PR",
       ca: "PRs totals fusionats",
@@ -544,6 +555,7 @@ const statCardLocales = ({ name, apostrophe }) => {
     },
     "statcard.prs-merged-percentage": {
       en: "Merged PRs Percentage",
+      ka: "გაერთიანებული PR-ების პროცენტი",
       ar: "نسبة طلبات السحب المُدمجة",
       az: "Birləşdirilmiş PR-ların Faizi",
       ca: "Percentatge de PRs fusionats",
@@ -595,6 +607,7 @@ const statCardLocales = ({ name, apostrophe }) => {
 const repoCardLocales = {
   "repocard.template": {
     en: "Template",
+    ka: "შაბლონი",
     ar: "قالب",
     az: "Şablon",
     bg: "Шаблон",
@@ -643,6 +656,7 @@ const repoCardLocales = {
   },
   "repocard.archived": {
     en: "Archived",
+    ka: "დაარქივებული",
     ar: "مُؤرشف",
     az: "Arxiv",
     bg: "Архивирани",
@@ -694,6 +708,7 @@ const repoCardLocales = {
 const langCardLocales = {
   "langcard.title": {
     en: "Most Used Languages",
+    ka: "ყველაზე ხშირად გამოყენებული ენები",
     ar: "أكثر اللغات استخدامًا",
     az: "Ən Çox İstifadə Olunan Dillər",
     ca: "Llenguatges més utilitzats",
@@ -742,6 +757,7 @@ const langCardLocales = {
   },
   "langcard.nodata": {
     en: "No languages data.",
+    ka: "არ არის ენების მონაცემები.",
     ar: "لا توجد بيانات للغات.",
     az: "Dil məlumatı yoxdur.",
     ca: "Sense dades d'idiomes",
@@ -793,6 +809,7 @@ const langCardLocales = {
 const wakatimeCardLocales = {
   "wakatimecard.title": {
     en: "WakaTime Stats",
+    ka: "WakaTime-ის სტატისტიკა",
     ar: "إحصائيات واكا تايم",
     az: "WakaTime Statistikası",
     ca: "Estadístiques de WakaTime",
@@ -841,6 +858,7 @@ const wakatimeCardLocales = {
   },
   "wakatimecard.lastyear": {
     en: "last year",
+    ka: "წინა წელი",
     ar: "العام الماضي",
     az: "Ötən il",
     ca: "L'any passat",
@@ -889,6 +907,7 @@ const wakatimeCardLocales = {
   },
   "wakatimecard.last7days": {
     en: "last 7 days",
+    ka: "ბოლო 7 დღე",
     ar: "آخر 7 أيام",
     az: "Son 7 gün",
     ca: "Ultims 7 dies",
@@ -937,6 +956,7 @@ const wakatimeCardLocales = {
   },
   "wakatimecard.notpublic": {
     en: "WakaTime user profile not public",
+    ka: "WakaTime-ის მომხმარებლის პროფილი საჯარო არ არის",
     ar: "ملف مستخدم واكا تايم شخصي",
     az: "WakaTime istifadəçi profili ictimai deyil",
     ca: "Perfil d'usuari de WakaTime no públic",
@@ -985,6 +1005,7 @@ const wakatimeCardLocales = {
   },
   "wakatimecard.nocodedetails": {
     en: "User doesn't publicly share detailed code statistics",
+    ka: "მომხმარებელი საჯაროდ არ აზიარებს კოდის ვრცელ სტატისტიკას",
     ar: "المستخدم لا يشارك المعلومات التفصيلية",
     az: "İstifadəçi kod statistikalarını ictimai şəkildə paylaşmır",
     ca: "L'usuari no comparteix dades públiques del seu codi",
@@ -1035,6 +1056,7 @@ const wakatimeCardLocales = {
   },
   "wakatimecard.nocodingactivity": {
     en: "No coding activity this week",
+    ka: "ამ კვირაში კოდის წერის აქტივობა არ ფიქსირდება",
     ar: "لا يوجد نشاط برمجي لهذا الأسبوع",
     az: "Bu həftə heç bir kodlaşdırma fəaliyyəti olmayıb",
     ca: "No hi ha activitat de codificació aquesta setmana",
