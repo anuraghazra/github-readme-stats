@@ -43,6 +43,7 @@ export type Lang = {
   name: string;
   color: string;
   size: number;
+  bytes?: number;
 };
 
 export type TopLangData = Record<string, Lang>;
