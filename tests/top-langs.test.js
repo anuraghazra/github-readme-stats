@@ -93,6 +93,28 @@ describe("Test /api/top-langs", () => {
     expect(res.send).toHaveBeenCalledWith(renderTopLanguages(langs));
   });
 
+  it.each(["normal", "compact", "donut", "donut-vertical", "pie"])(
+    "should show byte totals when ranking by repository count in the %s layout",
+    async (layout) => {
+      const req = {
+        query: {
+          username: "anuraghazra",
+          size_weight: "0",
+          count_weight: "1",
+          stats_format: "bytes",
+          layout,
+        },
+      };
+      const res = { setHeader: jest.fn(), send: jest.fn() };
+      mock.onPost("https://api.github.com/graphql").reply(200, data_langs);
+
+      await topLangs(req, res);
+
+      expect(res.send).toHaveBeenCalledWith(expect.stringContaining("250.0 B"));
+      expect(res.send).toHaveBeenCalledWith(expect.stringContaining("200.0 B"));
+    },
+  );
+
   it("should work with the query options", async () => {
     const req = {
       query: {

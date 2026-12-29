@@ -141,11 +141,11 @@ const fetchTopLanguages = async (
       };
     }, {});
 
-  Object.keys(repoNodes).forEach((name) => {
-    // comparison index calculation
-    repoNodes[name].size =
-      Math.pow(repoNodes[name].size, size_weight) *
-      Math.pow(repoNodes[name].count, count_weight);
+  Object.values(repoNodes).forEach((lang) => {
+    // Keep the byte total for labels before weighting the ranking and percentages.
+    lang.bytes = lang.size;
+    lang.size =
+      Math.pow(lang.bytes, size_weight) * Math.pow(lang.count, count_weight);
   });
 
   const topLangs = Object.keys(repoNodes)

@@ -201,13 +201,15 @@ const trimTopLanguages = (topLangs, langs_count, hide) => {
 /**
  * Get display value corresponding to the format.
  *
- * @param {number} size Bytes size.
+ * @param {Lang} lang Programming language object.
  * @param {number} percentages Percentage value.
  * @param {string} format Format of the stats.
  * @returns {string} Display value.
  */
-const getDisplayValue = (size, percentages, format) => {
-  return format === "bytes" ? formatBytes(size) : `${percentages.toFixed(2)}%`;
+const getDisplayValue = (lang, percentages, format) => {
+  return format === "bytes"
+    ? formatBytes(lang.bytes ?? lang.size)
+    : `${percentages.toFixed(2)}%`;
 };
 
 /**
@@ -215,9 +217,7 @@ const getDisplayValue = (size, percentages, format) => {
  *
  * @param {object} props Function properties.
  * @param {number} props.width The card width
- * @param {string} props.color Color of the programming language.
- * @param {string} props.name Name of the programming language.
- * @param {number} props.size Size of the programming language.
+ * @param {Lang} props.lang Programming language object.
  * @param {number} props.totalSize Total size of all languages.
  * @param {string} props.statsFormat Stats format.
  * @param {number} props.index Index of the programming language.
@@ -225,9 +225,7 @@ const getDisplayValue = (size, percentages, format) => {
  */
 const createProgressTextNode = ({
   width,
-  color,
-  name,
-  size,
+  lang,
   totalSize,
   statsFormat,
   index,
@@ -237,17 +235,17 @@ const createProgressTextNode = ({
   const progressTextX = width - paddingRight + 10;
   const progressWidth = width - paddingRight;
 
-  const progress = (size / totalSize) * 100;
-  const displayValue = getDisplayValue(size, progress, statsFormat);
+  const progress = (lang.size / totalSize) * 100;
+  const displayValue = getDisplayValue(lang, progress, statsFormat);
 
   return `
     <g class="stagger" style="animation-delay: ${staggerDelay}ms">
-      <text data-testid="lang-name" x="2" y="15" class="lang-name">${name}</text>
+      <text data-testid="lang-name" x="2" y="15" class="lang-name">${lang.name}</text>
       <text x="${progressTextX}" y="34" class="lang-name">${displayValue}</text>
       ${createProgressNode({
         x: 0,
         y: 25,
-        color,
+        color: lang.color || DEFAULT_LANG_COLOR,
         width: progressWidth,
         progress,
         progressBarBackgroundColor: "#ddd",
@@ -276,7 +274,7 @@ const createCompactLangNode = ({
   index,
 }) => {
   const percentages = (lang.size / totalSize) * 100;
-  const displayValue = getDisplayValue(lang.size, percentages, statsFormat);
+  const displayValue = getDisplayValue(lang, percentages, statsFormat);
 
   const staggerDelay = (index + 3) * 150;
   const color = lang.color || "#858585";
@@ -375,9 +373,7 @@ const renderNormalLayout = (langs, width, totalLanguageSize, statsFormat) => {
     items: langs.map((lang, index) => {
       return createProgressTextNode({
         width,
-        name: lang.name,
-        color: lang.color || DEFAULT_LANG_COLOR,
-        size: lang.size,
+        lang,
         totalSize: totalLanguageSize,
         statsFormat,
         index,
