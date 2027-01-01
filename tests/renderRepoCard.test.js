@@ -3,6 +3,7 @@ import { queryByTestId } from "@testing-library/dom";
 import "@testing-library/jest-dom";
 import { cssToObject } from "@uppercod/css-to-object";
 import { renderRepoCard } from "../src/cards/repo.js";
+import { measureText } from "../src/common/render.js";
 import { themes } from "../themes/index.js";
 
 const data_repo = {
@@ -28,9 +29,11 @@ describe("Test renderRepoCard", () => {
 
     expect(header).toHaveTextContent("convoychat");
     expect(header).not.toHaveTextContent("anuraghazra");
-    expect(document.getElementsByClassName("description")[0]).toHaveTextContent(
-      "Help us take over the world! React + TS + GraphQL Chat App",
-    );
+    expect(
+      Array.from(document.getElementsByClassName("description")[0].children)
+        .map((line) => line.textContent)
+        .join(" "),
+    ).toBe("Help us take over the world! React + TS + GraphQL Chat App");
     expect(queryByTestId(document.body, "stargazers")).toHaveTextContent("38k");
     expect(queryByTestId(document.body, "forkcount")).toHaveTextContent("100");
     expect(queryByTestId(document.body, "lang-name")).toHaveTextContent(
@@ -75,7 +78,7 @@ describe("Test renderRepoCard", () => {
 
     expect(
       document.getElementsByClassName("description")[0].children[1].textContent,
-    ).toBe("English-language pangram—a sentence that contains all");
+    ).toBe("English-language pangram—a sentence that contains");
 
     // Should not trim
     document.body.innerHTML = renderRepoCard({
@@ -86,6 +89,27 @@ describe("Test renderRepoCard", () => {
     expect(document.getElementsByClassName("description")[0]).toHaveTextContent(
       "Small text should not trim",
     );
+  });
+
+  it("should wrap description within the card content width", () => {
+    document.body.innerHTML = renderRepoCard({
+      ...data_repo.repository,
+      description:
+        "Dashboard webpage model for sharing projects and keeping up with those of other users.",
+    });
+
+    const lines = Array.from(
+      document.getElementsByClassName("description")[0].children,
+    ).map((line) => line.textContent);
+
+    expect(lines).toStrictEqual([
+      "Dashboard webpage model for sharing projects and",
+      "keeping up with those of other users.",
+    ]);
+
+    for (const line of lines) {
+      expect(measureText(line, 13)).toBeLessThanOrEqual(350);
+    }
   });
 
   it("should render emojis", () => {

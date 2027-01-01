@@ -16,7 +16,10 @@ import {
 import { repoCardLocales } from "../translations.js";
 
 const ICON_SIZE = 16;
-const DESCRIPTION_LINE_WIDTH = 59;
+// The card is 400px wide with 25px horizontal padding on each side (350px content
+// width). At the 13px description font, 59 characters can render ~365px wide and
+// crowd the right border, so wrap at 55 characters to keep the same padding.
+const DESCRIPTION_LINE_WIDTH = 55;
 const DESCRIPTION_MAX_LINES = 3;
 
 /**
